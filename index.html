@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Luna Client Store</title>
+
+<style>
+*{
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+background:#000;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* частицы */
+.particle{
+position:absolute;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+animation:fly linear infinite;
+opacity:.7;
+}
+
+@keyframes fly{
+from{
+transform:translateY(100vh);
+}
+to{
+transform:translateY(-20vh);
+}
+}
+
+.container{
+position:relative;
+z-index:2;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:25px;
+width:90%;
+max-width:500px;
+text-align:center;
+box-shadow:0 0 40px white;
+}
+
+.logo{
+font-size:55px;
+font-weight:900;
+letter-spacing:5px;
+}
+
+.sensay{
+position:fixed;
+right:20px;
+top:20px;
+font-size:25px;
+font-weight:bold;
+}
+
+.tariff{
+background:#111;
+margin:10px;
+padding:15px;
+border-radius:15px;
+cursor:pointer;
+transition:.3s;
+border:1px solid #333;
+}
+
+.tariff:hover{
+transform:scale(1.05);
+background:#222;
+}
+
+button{
+padding:15px 30px;
+border:none;
+border-radius:20px;
+background:white;
+color:black;
+font-weight:bold;
+cursor:pointer;
+margin-top:15px;
+}
+
+input{
+width:90%;
+padding:12px;
+margin:8px;
+border-radius:15px;
+border:none;
+}
+
+#buy{
+display:none;
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- МУЗЫКА -->
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+20:
+<!-- пример:
+<source src="music.mp3" type="audio/mpeg">
+-->
+</audio>
+
+
+<div class="sensay">
+sEnsay
+</div>
+
+
+<div class="container">
+
+<div class="logo">
+☾ Luna
+</div>
+
+<h2>Выберите тариф</h2>
+
+
+<div class="tariff" onclick="selectTariff('1 месяц - 299₽')">
+1 месяц<br>
+299₽
+</div>
+
+
+<div class="tariff" onclick="selectTariff('3 месяца - 799₽')">
+3 месяца<br>
+799₽
+</div>
+
+
+<div class="tariff" onclick="selectTariff('Год - 999₽')">
+Год<br>
+999₽
+</div>
+
+
+<div class="tariff" onclick="selectTariff('Навсегда с защитой от бана - 2099₽')">
+Навсегда + Защита от бана<br>
+2099₽
+</div>
+
+
+<div class="tariff" onclick="selectTariff('Навсегда без защиты от бана - 1499₽')">
+Навсегда без защиты от бана<br>
+1499₽
+</div>
+
+
+<div id="buy">
+
+<h3 id="chosen"></h3>
+
+<input id="nick" placeholder="Ваш ник">
+
+<input id="ip" placeholder="IP сервера">
+
+
+<button onclick="buy()">
+Купить
+</button>
+
+</div>
+
+
+<h3 id="result"></h3>
+
+
+</div>
+
+
+
+<script>
+
+let tariff="";
+
+
+function selectTariff(t){
+
+tariff=t;
+
+document.getElementById("buy").style.display="block";
+
+document.getElementById("chosen").innerHTML=
+"Вы выбрали:<br>"+t;
+
+}
+
+
+
+function buy(){
+
+let nick=document.getElementById("nick").value;
+
+let ip=document.getElementById("ip").value;
+
+
+document.getElementById("result").innerHTML=
+"Спасибо за покупку друг ❤️ ";
+
+
+let check=
+"СПАСИБО ЗА ПОКУПКУ\n\n"+
+"ПОКУПАЙТЕ У НАС\n\n"+
+"Тариф: "+tariff+
+"\nНик: "+nick+
+"\nIP сервера: "+ip+
+"\n\nLuna Client Store\nsEnsay";
+
+
+let file=new Blob([check],
+{type:"text/plain"});
+
+
+let link=document.createElement("a");
+
+link.href=URL.createObjectURL(file);
+
+link.download="check.txt";
+
+link.click();
+
+}
+
+
+
+// создание частиц
+
+for(let i=0;i<80;i++){
+
+let p=document.createElement("div");
+
+p.className="particle";
+
+p.style.left=Math.random()*100+"%";
+
+p.style.animationDuration=
+(3+Math.random()*8)+"s";
+
+p.style.animationDelay=
+Math.random()*5+"s";
+
+
+document.body.appendChild(p);
+
+}
+
+
+</script>
+
+
+</body>
+</html>
